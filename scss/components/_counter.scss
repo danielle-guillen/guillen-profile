@@ -1,0 +1,22 @@
+@use '../abstracts/mixins' as *;
+@use 'panel';
+
+// ============================================
+//  HIT COUNTER
+// ============================================
+.counter-panel {
+    @extend %win-panel;
+    min-height: 90px;
+}
+
+.counter-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hit-counter-img {
+    width: 150px;
+    height: auto;
+    @include pixelated;
+}

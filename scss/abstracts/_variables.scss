@@ -1,0 +1,47 @@
+// ============================================
+//  DESIGN TOKENS - Windows 98 / IE5 palette
+// ============================================
+
+// --- Win98 chrome greys ---
+$win-silver: #c0c0c0;          // face of every window, button and panel
+$win-silver-pressed: #b0b0b0;  // pressed / hovered face
+$win-silver-light: #e0e0e0;    // list items inside panels
+$win-highlight: #dfdfdf;       // light edge of a bevel
+$win-white: #ffffff;           // inner light edge of a bevel
+$win-shadow: #808080;          // dark edge of a bevel
+$win-dark-shadow: #0a0a0a;     // outer dark edge of a bevel
+$win-black: #000;
+$win-navy: #000080;            // selection + title bar start
+$win-title-end: #1084d7;       // title bar gradient end
+$win-border-gray: #999;
+$win-text-muted: #333;
+
+// --- Desktop / page ---
+$desktop-bg: #1a1a1a;
+$pcb-green: #1a4d2e;
+$pcb-grid-line: rgba(255, 255, 255, 0.03);
+$scanline: rgba(0, 0, 0, 0.12);
+$marquee-yellow: #ffd84d;
+$welcome-yellow: #ffff00;
+
+// --- Neon / LCD ---
+$neon-green: #00ff00;
+$neon-green-dark: #00aa00;
+$lcd-bg: #001800;
+$lcd-text: #4bff4b;
+$lcd-edge-dark: #004400;
+
+// --- Status colors ---
+$status-success: #008000;
+$status-error: #ff0000;
+$status-info: $win-navy;
+
+// --- Typography ---
+$font-ui: 'MS Sans Serif', Arial, sans-serif;
+$font-mono: 'Courier New', monospace;
+$font-comic: 'Comic Sans MS', cursive;
+
+// --- Layout ---
+$gap: 12px;
+$z-crt: 9999;
+$bp-desktop: 1200px;

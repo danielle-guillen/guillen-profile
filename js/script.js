@@ -100,7 +100,7 @@ function initializeRetroMp3Player() {
         ];
 
         try {
-            const xmlPaths = ['playlist.xml', './playlist.xml', '/playlist.xml'];
+            const xmlPaths = ['data/playlist.xml', './data/playlist.xml'];
             let xmlText = null;
 
             for (const path of xmlPaths) {

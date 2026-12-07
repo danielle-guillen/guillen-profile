@@ -1,0 +1,91 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// ============================================
+//  WIN98 BEVELS
+//  Border colors are always declared top right bottom left.
+// ============================================
+$_bevels: (
+    // buttons at rest (window controls, MP3, submit...)
+    raised: ($win-highlight $win-shadow $win-shadow $win-highlight),
+    // buttons while pressed
+    pressed: ($win-shadow $win-highlight $win-highlight $win-shadow),
+    // panels and boxes that stand out from the page
+    outset: ($win-highlight $win-dark-shadow $win-dark-shadow $win-highlight),
+    // screens sunk into the panel (LCD, GIF display)
+    inset: ($win-dark-shadow $win-highlight $win-highlight $win-dark-shadow),
+);
+
+$_inner-shadows: (
+    raised: (inset 1px 1px 0 $win-white, inset -1px -1px 0 $win-dark-shadow),
+    panel: (inset 1px 1px 0 $win-white, inset -1px -1px 0 $win-shadow),
+    pressed: (inset 1px 1px 0 $win-dark-shadow, inset -1px -1px 0 $win-white),
+);
+
+@function _lookup($map, $key, $name) {
+    @if not map.has-key($map, $key) {
+        @error "Unknown #{$name} `#{$key}`. Expected one of: #{map.keys($map)}.";
+    }
+    @return map.get($map, $key);
+}
+
+// Only the colors (for states that keep the border width/style).
+@mixin bevel-colors($type) {
+    border-color: _lookup($_bevels, $type, 'bevel');
+}
+
+// Full solid bevel border.
+@mixin bevel($type, $width: 2px) {
+    border: $width solid;
+    @include bevel-colors($type);
+}
+
+// 1px inner highlight/shadow that completes the 3D edge.
+@mixin inner-shadow($type) {
+    box-shadow: _lookup($_inner-shadows, $type, 'inner shadow');
+}
+
+// ============================================
+//  FLAT TOOLBAR BUTTONS (IE5 "cool bar")
+//  Invisible at rest, pop out on hover, sink on press.
+// ============================================
+@mixin flat-button-raised {
+    background: $win-silver;
+    @include bevel-colors(raised);
+    @include inner-shadow(raised);
+}
+
+@mixin flat-button-pressed {
+    background: $win-silver-pressed;
+    @include bevel-colors(pressed);
+    @include inner-shadow(pressed);
+}
+
+@mixin flat-button-states {
+    &:hover {
+        @include flat-button-raised;
+    }
+
+    &:active {
+        @include flat-button-pressed;
+    }
+}
+
+// ============================================
+//  MISC
+// ============================================
+@mixin title-gradient {
+    background: linear-gradient(90deg, $win-navy, $win-title-end);
+}
+
+// Keep GIFs and 16x16 icons crisp (no smoothing).
+@mixin pixelated {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+@mixin breakpoint-down($max-width) {
+    @media (max-width: $max-width) {
+        @content;
+    }
+}

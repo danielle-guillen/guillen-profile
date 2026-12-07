@@ -1,0 +1,132 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ============================================
+//  PCB BACKGROUND (scrollable viewport)
+// ============================================
+.pcb-background {
+    flex: 1;
+    background-color: $pcb-green;
+    background-image:
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 35px,
+            $pcb-grid-line 35px,
+            $pcb-grid-line 70px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 35px,
+            $pcb-grid-line 35px,
+            $pcb-grid-line 70px
+        );
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    @include inner-shadow(raised);
+}
+
+// ============================================
+//  PAGE LAYOUT - MODULAR TILED PANELS
+// ============================================
+.page-layout {
+    padding: $gap;
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+    min-height: 100%;
+}
+
+// --- Top section: avatar + bio ---
+.top-section {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: $gap;
+    min-height: 200px;
+}
+
+.profile-panel {
+    grid-column: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    h1 {
+        font-size: 11px;
+        font-weight: bold;
+        text-align: center;
+        word-wrap: break-word;
+        color: $win-black;
+        text-shadow: 1px 1px 0 rgba($win-white, 0.5);
+    }
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    @include bevel(raised, 3px);
+    background: $win-silver;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    img {
+        width: 100%;
+        height: 100%;
+        @include pixelated;
+    }
+}
+
+.bio-panel {
+    grid-column: 2;
+}
+
+// --- Middle section: three columns ---
+.middle-section {
+    display: grid;
+    grid-template-columns: 180px 1fr 180px;
+    gap: $gap;
+    min-height: 300px;
+    align-items: start;
+}
+
+@each $name, $column in (left: 1, center: 2, right: 3) {
+    .#{$name}-column {
+        display: flex;
+        flex-direction: column;
+        gap: $gap;
+        grid-column: $column;
+    }
+}
+
+.empty-column {
+    min-height: 100%;
+}
+
+// --- Bottom section ---
+.bottom-section {
+    min-height: 200px;
+}
+
+// ============================================
+//  RESPONSIVE - stack everything in one column
+// ============================================
+@include breakpoint-down($bp-desktop) {
+    .top-section,
+    .middle-section {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-panel,
+    .welcome-panel,
+    .profile-panel,
+    .left-column,
+    .center-column,
+    .right-column {
+        grid-column: 1;
+    }
+}

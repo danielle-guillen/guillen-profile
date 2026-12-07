@@ -1,0 +1,100 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use 'panel';
+
+// ============================================
+//  CONTACT PANEL ("LIBRO DE VISITAS")
+// ============================================
+.contact-panel {
+    @extend %win-panel;
+    min-height: auto;
+    margin-top: 8px;
+
+    .panel-content {
+        overflow: hidden;
+    }
+}
+
+.contact-subtitle {
+    font-size: 10px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8px;
+    color: $win-black;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    input,
+    textarea {
+        background: $win-white;
+        @include bevel(pressed);
+        padding: 4px;
+        font-size: 10px;
+        font-family: $font-ui;
+        color: $win-black;
+        box-shadow: inset 1px 1px 0 $win-white;
+
+        &::placeholder {
+            color: $win-border-gray;
+        }
+    }
+
+    textarea {
+        resize: none;
+        min-height: 64px;
+        font-family: $font-ui;
+    }
+}
+
+.submit-btn {
+    background: $win-silver;
+    @include bevel(raised);
+    padding: 6px 12px;
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-family: $font-ui;
+    align-self: center;
+    margin-top: 4px;
+    min-width: 80px;
+    transition: all 0.15s ease;
+
+    &:enabled:active {
+        @include bevel-colors(pressed);
+    }
+
+    &:enabled:hover {
+        background: $win-silver-pressed;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        color: $win-shadow;
+    }
+}
+
+// Status line under the form; script.js toggles the tone class
+.contact-message {
+    font-size: 9px;
+    font-weight: bold;
+    margin-top: 2px;
+    margin-bottom: 2px;
+    text-align: center;
+    min-height: 18px;
+    letter-spacing: 0.5px;
+    color: $win-black;
+    visibility: hidden;
+
+    @each $tone, $color in (success: $status-success, error: $status-error, sending: $status-info) {
+        &.#{$tone} {
+            color: $color;
+            visibility: visible;
+        }
+    }
+}

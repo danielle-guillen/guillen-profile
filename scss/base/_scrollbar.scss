@@ -1,0 +1,25 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ============================================
+//  SCROLLBAR (WebKit / Blink)
+// ============================================
+.pcb-background {
+    &::-webkit-scrollbar {
+        width: 16px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: $win-silver;
+        @include bevel(outset);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: $win-silver;
+        @include bevel(raised);
+
+        &:hover {
+            background: $win-silver-pressed;
+        }
+    }
+}

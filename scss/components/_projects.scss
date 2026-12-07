@@ -1,0 +1,47 @@
+@use '../abstracts/variables' as *;
+@use 'panel';
+
+// ============================================
+//  PROJECTS PANEL
+// ============================================
+.projects-panel {
+    @extend %win-panel;
+}
+
+.projects-content {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.project-item {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    padding: 4px;
+    background: $win-silver-light;
+    border: 1px solid $win-border-gray;
+}
+
+.project-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.project-info {
+    flex: 1;
+
+    h4 {
+        margin: 0;
+        font-size: 10px;
+        font-weight: bold;
+        color: $win-black;
+    }
+
+    p {
+        margin: 2px 0 0 0;
+        font-size: 9px;
+        color: $win-text-muted;
+    }
+}

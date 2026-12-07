@@ -1,0 +1,54 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ============================================
+//  PANEL - base for every framed box on the page
+//  Components opt in with `@extend %win-panel;`
+// ============================================
+%win-panel {
+    @include bevel(outset);
+    @include inner-shadow(panel);
+    display: flex;
+    flex-direction: column;
+}
+
+.panel-header {
+    @include title-gradient;
+    color: $win-white;
+    padding: 6px 8px;
+    margin: 0;
+    width: 100%;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+    font-size: 10px;
+    line-height: 1;
+    font-weight: bold;
+    border-bottom: 2px solid $win-dark-shadow;
+    text-shadow: 1px 1px 2px rgba($win-black, 0.5);
+    box-sizing: border-box;
+}
+
+.panel-content {
+    background: $win-silver;
+    padding: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+    color: $win-black;
+    flex: 1;
+    overflow-y: auto;
+
+    // :where() keeps this at the specificity of `.panel-content` alone, so
+    // component classes on a <p> (.contact-subtitle, .contact-message...)
+    // declared later in the cascade can override it.
+    :where(p) {
+        margin: 0;
+        text-align: justify;
+        font-size: 10px;
+    }
+}
+
+// "MI BIO" has no extra styling beyond the frame
+.bio-panel {
+    @extend %win-panel;
+}

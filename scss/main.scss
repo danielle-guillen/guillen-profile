@@ -1,0 +1,38 @@
+/* ============================================
+   RETRO 90s WEB - FLAT 2D DESIGN
+   Windows 98 Style - No Perspective
+
+   GENERATED FILE - do not edit css/style.css by hand.
+   Source lives in /scss; rebuild with `npm run build`.
+   ============================================ */
+
+// Order matters: it is the cascade order of the compiled css/style.css.
+
+// Base
+@use 'base/reset';
+@use 'base/crt';
+
+// Browser chrome
+@use 'layout/window';
+@use 'layout/toolbar';
+
+// Page grid (includes the responsive breakpoint)
+@use 'layout/page';
+
+// Panels
+@use 'components/panel';
+@use 'components/welcome';
+@use 'components/social';
+@use 'components/projects';
+@use 'components/media-player';
+@use 'components/animation';
+@use 'components/skills';
+@use 'components/mp3';
+@use 'components/counter';
+@use 'components/contact';
+
+// Footer + global states
+@use 'layout/footer';
+@use 'base/scrollbar';
+@use 'base/interaction';
+@use 'components/construction';

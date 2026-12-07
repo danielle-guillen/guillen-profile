@@ -1,0 +1,15 @@
+@use '../abstracts/variables' as *;
+
+// ============================================
+//  INTERACTION STATES (keyboard focus)
+// ============================================
+button:focus,
+input:focus,
+textarea:focus {
+    outline: 2px dashed $win-navy;
+    outline-offset: 0;
+}
+
+a:focus {
+    outline: 2px dashed $win-navy;
+}

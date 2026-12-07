@@ -1,0 +1,30 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use 'panel';
+
+// ============================================
+//  ANIMATION PANELS (skull, dancing cat GIFs)
+// ============================================
+.animation-panel {
+    @extend %win-panel;
+    min-height: 140px;
+}
+
+.gif-display {
+    background: $win-black;
+    @include bevel(inset);
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 8px;
+
+    img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        @include pixelated;
+    }
+}

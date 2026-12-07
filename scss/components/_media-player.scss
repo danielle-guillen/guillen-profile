@@ -1,0 +1,105 @@
+@use 'sass:list';
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use 'panel';
+
+// ============================================
+//  MEDIA PLAYER PANEL (spectrum analyzer)
+//  Not in index.html yet; script.js animates `.freq-bars .bar` if present.
+// ============================================
+.media-panel {
+    @extend %win-panel;
+    min-height: 180px;
+}
+
+.player-display {
+    background: $win-black;
+    @include bevel(inset);
+    padding: 8px;
+    height: 80px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+.freq-bars {
+    display: flex;
+    gap: 4px;
+    height: 60px;
+    align-items: flex-end;
+    width: 100%;
+    justify-content: center;
+}
+
+$_bar-delays: 0s, 0.1s, 0.2s, 0.1s, 0s, 0.15s;
+
+.bar {
+    width: 12px;
+    background: linear-gradient(180deg, $neon-green, $neon-green-dark);
+    border: 1px solid $neon-green;
+    animation: freqBar 0.5s ease-in-out infinite;
+    box-shadow: 0 0 4px $neon-green;
+
+    @for $i from 1 through list.length($_bar-delays) {
+        &:nth-child(#{$i}) {
+            animation-delay: list.nth($_bar-delays, $i);
+        }
+    }
+}
+
+@keyframes freqBar {
+    0%,
+    100% {
+        height: 30%;
+    }
+
+    50% {
+        height: 100%;
+    }
+}
+
+.player-controls {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 8px 8px 8px;
+}
+
+.player-btn {
+    width: 26px;
+    height: 20px;
+    background: $win-silver;
+    @include bevel(raised);
+    cursor: pointer;
+    font-size: 11px;
+    padding: 0;
+    font-weight: bold;
+
+    &:active {
+        @include bevel-colors(pressed);
+    }
+}
+
+.volume-slider {
+    width: 60px;
+    height: 8px;
+    background: $win-silver;
+    border: 2px inset;
+    @include bevel-colors(pressed);
+    position: relative;
+
+    // Slider thumb
+    &::after {
+        content: '';
+        position: absolute;
+        left: 30%;
+        top: -2px;
+        width: 10px;
+        height: 12px;
+        background: $win-silver;
+        @include bevel(outset);
+        cursor: pointer;
+    }
+}

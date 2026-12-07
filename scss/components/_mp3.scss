@@ -1,0 +1,50 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use 'panel';
+
+// ============================================
+//  MP3 PLAYER (visual-only, green LCD)
+// ============================================
+.mp3-panel {
+    @extend %win-panel;
+    min-height: 120px;
+}
+
+.mp3-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mp3-lcd {
+    background: $lcd-bg;
+    color: $lcd-text;
+    @include bevel(inset);
+    padding: 6px;
+    font-family: $font-mono;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 1px;
+    box-shadow: inset 1px 1px 0 $lcd-edge-dark, inset -1px -1px 0 $neon-green-dark;
+}
+
+.mp3-controls {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.mp3-btn {
+    min-width: 62px;
+    height: 24px;
+    background: $win-silver;
+    @include bevel(raised);
+    font-size: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    font-family: $font-ui;
+
+    &:active {
+        @include bevel-colors(pressed);
+    }
+}

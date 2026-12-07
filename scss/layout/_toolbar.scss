@@ -1,0 +1,168 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ============================================
+//  TOOLBARS (IE5 navigation + links bar)
+// ============================================
+@mixin _toolbar-strip {
+    background: $win-silver;
+    border-bottom: 2px solid;
+    border-color: $win-highlight $win-dark-shadow;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+}
+
+// Big navigation bar: icon on top, label below
+.toolbar {
+    @include _toolbar-strip;
+    height: auto;
+    min-height: 52px;
+    padding: 3px 4px 3px 2px;
+}
+
+// Thin links bar: icon + label in one row
+.classic-toolbar {
+    @include _toolbar-strip;
+    height: 26px;
+    border-top: 1px solid $win-highlight;
+    padding: 2px 4px 2px 2px;
+}
+
+.classic-btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 3px;
+    height: 20px;
+    min-width: 60px;
+    background: transparent;
+    border: 1px solid transparent;
+    font-size: 10px;
+    font-weight: bold;
+    font-family: $font-ui;
+    cursor: pointer;
+    padding: 0 5px;
+    color: $win-black;
+    @include flat-button-states;
+}
+
+.toolbar-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 46px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid transparent;
+    cursor: pointer;
+    padding: 2px 4px;
+    color: $win-black;
+    font-family: $font-ui;
+    @include flat-button-states;
+
+    &.active {
+        @include flat-button-pressed;
+    }
+
+    span {
+        font-size: 9px;
+        font-family: $font-ui;
+        white-space: nowrap;
+        color: inherit;
+        line-height: 1;
+    }
+}
+
+// --- Address bar ---
+.address-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.address-label {
+    font-size: 11px;
+    font-family: $font-ui;
+    color: $win-black;
+    white-space: nowrap;
+    font-weight: normal;
+    flex-shrink: 0;
+}
+
+.address-bar {
+    flex: 1;
+    height: 20px;
+    background: $win-white;
+    @include bevel(pressed);
+    padding: 2px 4px;
+    font-size: 11px;
+    font-family: $font-mono;
+}
+
+// --- Accessories ---
+// Double vertical ridge on the left edge of each bar
+.toolbar-grip {
+    width: 8px;
+    align-self: stretch;
+    flex-shrink: 0;
+    margin: 2px 4px 2px 2px;
+    position: relative;
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        bottom: 3px;
+        width: 0;
+        border-left: 1px solid $win-white;
+        border-right: 1px solid $win-shadow;
+    }
+
+    &::before {
+        left: 0;
+    }
+
+    &::after {
+        left: 4px;
+    }
+}
+
+// Etched vertical divider between button groups
+.toolbar-separator {
+    width: 0;
+    align-self: stretch;
+    margin: 4px 3px;
+    border-left: 1px solid $win-shadow;
+    border-right: 1px solid $win-white;
+    flex-shrink: 0;
+}
+
+.toolbar-icon {
+    width: 16px;
+    height: 16px;
+    @include pixelated;
+    display: block;
+    flex-shrink: 0;
+}
+
+// --- Yellow "breaking news" marquee ---
+.retro-marquee {
+    height: 24px;
+    background: $marquee-yellow;
+    color: $win-black;
+    border-top: 2px solid $win-highlight;
+    border-bottom: 2px solid $win-dark-shadow;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 20px;
+    padding: 1px 8px 0 8px;
+    white-space: nowrap;
+    overflow: hidden;
+}

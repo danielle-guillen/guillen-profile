@@ -1,0 +1,13 @@
+{
+  "name": "guillen-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Danielle's Rincón Web - sitio personal estilo Windows 98 / IE5",
+  "scripts": {
+    "build": "sass scss/main.scss css/style.css --no-source-map --style=expanded",
+    "watch": "sass --watch scss/main.scss:css/style.css --no-source-map --style=expanded"
+  },
+  "devDependencies": {
+    "sass": "^1.108.2"
+  }
+}

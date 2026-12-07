@@ -1,0 +1,76 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+@use 'panel';
+
+// ============================================
+//  SOCIAL PANEL ("MIS REDES") - explorer-style link list
+// ============================================
+.social-panel {
+    @extend %win-panel;
+}
+
+.social-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 3px 2px;
+}
+
+// Legacy pointing hand, hidden (script.js still looks it up)
+.hand-pointer {
+    display: none;
+}
+
+@keyframes pointingHand {
+    0%,
+    100% {
+        transform: translateY(0px) rotateZ(0deg);
+    }
+
+    50% {
+        transform: translateY(-4px) rotateZ(0deg);
+    }
+}
+
+.social-links {
+    list-style: none;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+
+    li a {
+        text-decoration: none;
+        color: $win-navy;
+        font-size: 10px;
+        padding: 2px 3px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border: 1px dotted transparent;
+        cursor: pointer;
+        font-weight: bold;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        // Selected item in a Win98 list view
+        &:hover {
+            background: $win-navy;
+            color: $win-white;
+            outline: 1px dotted $win-white;
+            outline-offset: -1px;
+            border-color: transparent;
+        }
+    }
+}
+
+.social-icon {
+    width: 16px;
+    height: 16px;
+    @include pixelated;
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+}

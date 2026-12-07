@@ -1,0 +1,38 @@
+@use '../abstracts/mixins' as *;
+
+// ============================================
+//  "UNDER CONSTRUCTION" STATE
+//  Replaces a panel body with the worker GIF.
+// ============================================
+.construction-state {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 180px !important;
+    flex-direction: column !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.construction-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    flex: 1;
+    gap: 0;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        @include pixelated;
+    }
+
+    p {
+        display: none;
+    }
+}

@@ -1,0 +1,42 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ============================================
+//  FOOTER - "trophy case" of 88x31 badges
+// ============================================
+.footer-section {
+    padding: 8px;
+    background: $win-silver;
+    @include bevel(outset);
+    @include inner-shadow(panel);
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-strip {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.retro-badge {
+    width: 88px;
+    height: 31px;
+    @include pixelated;
+    border: 1px solid $win-shadow;
+    display: block;
+}
+
+.footer-disclaimer {
+    font-size: 9px;
+    text-align: center;
+    font-family: 'MS Sans Serif', 'Courier New', monospace;
+    color: $win-black;
+    letter-spacing: 0.3px;
+    margin: 0;
+}

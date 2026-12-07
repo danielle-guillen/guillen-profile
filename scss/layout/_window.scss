@@ -1,0 +1,85 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+// ============================================
+//  WINDOW 98 FRAME (FLAT VIEW)
+// ============================================
+.win98-window {
+    width: 100vw;
+    height: 100vh;
+    background: $win-silver;
+    @include bevel(raised);
+    @include inner-shadow(raised);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+// --- Title Bar ---
+.title-bar {
+    height: 20px;
+    @include title-gradient;
+    color: $win-white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2px 2px;
+    font-weight: bold;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.title-bar-text {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: clip;
+}
+
+.window-controls {
+    display: flex;
+    gap: 2px;
+    margin-left: 4px;
+}
+
+.win-btn {
+    width: 16px;
+    height: 14px;
+    background: $win-silver;
+    @include bevel(raised);
+    padding: 0;
+    cursor: pointer;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+
+    &:active {
+        @include bevel-colors(pressed);
+    }
+}
+
+// --- Menu Bar ---
+.menu-bar {
+    height: 20px;
+    background: $win-silver;
+    border-bottom: 1px solid $win-highlight;
+    display: flex;
+    gap: 1px;
+    align-items: center;
+    padding: 0 2px;
+    font-size: 11px;
+    flex-shrink: 0;
+}
+
+.menu-item {
+    padding: 2px 4px;
+    cursor: pointer;
+    user-select: none;
+
+    &:hover {
+        background: $win-navy;
+        color: $win-white;
+    }
+}
